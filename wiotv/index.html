@@ -3,180 +3,273 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0e17">
-  <title>Wio TV — Personal Media &amp; IPTV Player for LG webOS</title>
-  <meta name="description" content="Wio TV is a fast, lightweight personal M3U &amp; Xtream media player designed for LG webOS Smart TVs. Bring your own playlists, customize subtitles, aspect ratio, and profiles.">
+  <meta name="theme-color" content="#090f1b">
+  <title>Wio TV — LG webOS Smart TV Medya Oynatıcı · Wiojelt</title>
+  <meta name="description" content="Wio TV by Wiojelt: LG webOS Akıllı TV için hızlı, sade, reklamsız kişisel M3U ve Xtream medya oynatıcı.">
+  <meta property="og:title" content="Wio TV — LG webOS Smart TV Medya Oynatıcı">
+  <meta property="og:description" content="Çoklu profil, WebVTT altyazı, en-boy oranı, şeffaf oynatıcı saati ve tam kumanda desteğiyle kişisel TV medya oynatıcı.">
+  <link rel="icon" type="image/png" href="./icon.png">
+  <script>
+    try {
+      var t = localStorage.getItem('wiojelt-theme');
+      var p = localStorage.getItem('wiojelt-palette');
+      document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+      document.documentElement.dataset.palette = ['mono','iris','coffee','tide','ember','undertow'].indexOf(p) >= 0 ? p : 'undertow';
+    } catch (_) {
+      document.documentElement.dataset.theme = 'dark';
+      document.documentElement.dataset.palette = 'undertow';
+    }
+  </script>
   <style>
-    :root {
-      --bg: #0b0e17;
-      --surface: #131829;
-      --surface-2: rgba(255, 255, 255, 0.05);
-      --border: rgba(129, 140, 248, 0.22);
-      --accent: #6366f1;
-      --accent-soft: #a5b4fc;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at 20% 0%, rgba(99, 102, 241, 0.16), transparent 46%), var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
-    }
-    a { color: var(--accent-soft); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 36px 24px 80px; }
-    header {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 16px; padding-bottom: 28px; border-bottom: 1px solid var(--border);
-    }
-    .brand { display: flex; align-items: center; gap: 14px; }
-    .brand img { width: 52px; height: 52px; border-radius: 14px; border: 1px solid var(--border); }
-    .brand h1 { font-size: 22px; font-weight: 800; letter-spacing: 0.2px; }
-    .brand span { display: block; font-size: 13px; color: var(--muted); }
-    nav { display: flex; gap: 18px; align-items: center; font-size: 14px; font-weight: 600; }
-    .hero {
-      padding: 56px 0 42px;
-      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: center;
-    }
-    .badge {
-      display: inline-block; padding: 5px 12px; border-radius: 999px;
-      background: rgba(99, 102, 241, 0.18); border: 1px solid var(--border);
-      color: var(--accent-soft); font-size: 13px; font-weight: 700; margin-bottom: 16px;
-    }
-    .hero h2 { font-size: 40px; line-height: 1.15; font-weight: 850; margin-bottom: 16px; }
-    .hero p { font-size: 17px; color: var(--muted); margin-bottom: 24px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 15px;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text);
-    }
-    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .btn:hover { text-decoration: none; filter: brightness(1.08); }
-    .card-box {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 20px; padding: 24px;
-    }
-    .card-box h3 { font-size: 16px; font-weight: 800; margin-bottom: 10px; color: #fff; }
-    .card-box ul { list-style: none; display: grid; gap: 8px; font-size: 14px; color: var(--muted); }
-    .card-box li strong { color: var(--text); }
-    .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 18px; margin-top: 28px;
-    }
-    .feat {
-      background: var(--surface-2); border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px; padding: 20px;
-    }
-    .feat h4 { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
-    .feat p { font-size: 14px; color: var(--muted); }
-    .notice {
-      margin-top: 36px; padding: 20px 24px; border-radius: 16px;
-      background: rgba(99, 102, 241, 0.08); border: 1px solid var(--border);
-      font-size: 14px; color: var(--muted);
-    }
-    .notice strong { color: var(--text); }
-    section.support { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--border); }
-    section.support h3 { font-size: 22px; font-weight: 800; margin-bottom: 12px; }
-    section.support p { color: var(--muted); font-size: 15px; margin-bottom: 10px; }
-    footer {
-      margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.08);
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
-      font-size: 13px; color: var(--muted);
-    }
-    @media (max-width: 780px) {
-      .hero { grid-template-columns: 1fr; padding-top: 32px; }
-      .hero h2 { font-size: 30px; }
-    }
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{margin:0;font-family:'DM Sans',Arial,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+    a{color:inherit}button{font:inherit}
+    .wrap{width:min(1180px,calc(100% - 48px));margin:auto}
+    .eyebrow{font-family:'Space Grotesk',Arial,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+    h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;letter-spacing:-.045em;line-height:1.06;margin-top:0}
+    h2{font-size:clamp(2rem,4vw,3.3rem);margin-bottom:14px}
+    h3{font-size:1.35rem;margin-bottom:8px}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:11px;border:1px solid transparent;text-decoration:none;font-weight:700;font-size:.9rem;cursor:pointer;transition:transform .15s,filter .15s}
+    .button:hover{transform:translateY(-2px)}
+    .site-header{position:sticky;top:12px;width:min(1240px,calc(100% - 40px));margin:18px auto 0;border-radius:18px;z-index:100}
+    .site-header .wrap{width:calc(100% - 32px)}
+    .nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:inline-flex;align-items:center;gap:10px;font-family:'Space Grotesk',Arial,sans-serif;font-size:1.22rem;font-weight:700;letter-spacing:-.05em;text-decoration:none;white-space:nowrap}
+    .brand img{width:38px;height:38px;border-radius:10px;object-fit:cover}
+    .brand i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:-4px;align-self:flex-end;margin-bottom:9px}
+    .nav-links{display:flex;align-items:center;gap:6px;margin-left:auto}
+    .nav-links a{text-decoration:none;font-size:.82rem;font-weight:700;padding:9px 12px;border-radius:10px}
+    .back-home{font-size:.78rem;font-weight:700;text-decoration:none;white-space:nowrap;border:1px solid var(--line);border-radius:11px;padding:9px 13px}
+    .glass-card{border-radius:26px;position:relative;overflow:hidden}
+    .hero.glass-card{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:34px;align-items:center;margin:40px auto 0;padding:38px}
+    .hero h1{font-size:clamp(2.8rem,5.2vw,4.6rem);margin:16px 0 18px}
+    .hero-copy{font-size:1.06rem;line-height:1.6;margin:0 0 24px;max-width:520px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+    .hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+    .chip{font-size:.76rem;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted)}
+    .photo-frame{position:relative;overflow:hidden;border-radius:18px;border:1px solid var(--line);aspect-ratio:16/9}
+    .photo-frame img{width:100%;height:100%;object-fit:cover;display:block;filter:none!important}
+    .photo-label{position:absolute;left:14px;bottom:14px;padding:7px 12px;border-radius:9px;font-size:.76rem;font-weight:700;border:1px solid var(--line)}
+    .marquee{margin-top:18px}
+    .marquee-inner{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;border:1px solid var(--line);border-radius:14px;padding:15px 18px;text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;font-weight:700}
+    section.block{padding:72px 0 0}
+    .section-heading{max-width:760px;margin-bottom:28px}
+    .section-heading p{font-size:1.02rem;margin:0}
+    .three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .step{border-radius:22px;padding:24px}
+    .step .num{font-family:'Space Grotesk',Arial,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:22px}
+    .step p{margin:0;font-size:.92rem}
+    .shot-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .shot-card{border-radius:20px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+    .shot-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:transform .35s ease}
+    .shot-card:hover img{transform:scale(1.03)}
+    .shot-cap{padding:14px 18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .shot-cap strong{font-size:.92rem;color:var(--ink)}
+    .shot-cap span{font-size:.76rem;color:var(--muted)}
+    .spec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .claude-item{border-radius:20px;padding:22px 24px}
+    .claude-item span{font-family:'Space Grotesk',Arial,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+    .claude-item h3{margin:10px 0 6px}
+    .claude-item p{margin:0;font-size:.92rem}
+    .notice{margin-top:26px;padding:20px 24px;border-radius:16px;border:1px solid var(--line);border-left:3px solid var(--accent);font-size:.92rem}
+    .contact{padding:72px 0 64px}
+    .contact .wrap{border-radius:26px;padding:clamp(28px,5vw,54px)}
+    .contact p{max-width:600px;font-size:1.02rem;margin-bottom:22px}
+    footer{padding:24px 0 36px;border-top:1px solid var(--line);font-size:.84rem}
+    .footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
+    .lightbox{position:fixed;inset:0;z-index:200;background:rgba(4,7,14,.92);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:24px}
+    .lightbox.open{display:flex}
+    .lightbox img{max-width:min(1280px,95vw);max-height:86vh;border-radius:16px;border:1px solid var(--line);box-shadow:0 28px 80px rgba(0,0,0,.7)}
+    .lightbox-close{position:absolute;top:22px;right:26px;height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer}
+    @media(max-width:920px){.hero.glass-card{grid-template-columns:1fr;padding:26px}.three,.shot-grid,.spec-grid{grid-template-columns:1fr}.nav-links{display:none}}
+    @media(max-width:650px){.site-header{width:calc(100% - 24px)}.wrap{width:calc(100% - 24px)}}
   </style>
+  <link rel="stylesheet" href="../theme.css?v=5">
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">
-        <img src="./icon.png" alt="Wio TV">
-        <div>
-          <h1>Wio TV</h1>
-          <span>by Wiojelt Art Studio · LG webOS Smart TV</span>
-        </div>
-      </div>
-      <nav>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="pointer-light" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top"><img src="./icon.png" alt="Wio TV">Wio TV<i></i></a>
+      <nav class="nav-links" aria-label="Ana menü">
         <a href="#features">Özellikler</a>
-        <a href="#support">Destek</a>
+        <a href="#screenshots">Ekran Görüntüleri</a>
+        <a href="#specs">Uygulama Bilgisi</a>
         <a href="./privacy.html">Gizlilik Politikası</a>
       </nav>
-    </header>
+      <span data-theme-slot></span>
+      <a class="back-home" href="https://wiojelt.art/">← wiojelt.art</a>
+    </div>
+  </header>
 
-    <section class="hero">
+  <main id="top">
+    <div class="wrap hero glass-card" data-reveal>
       <div>
-        <span class="badge">LG webOS 4.0+ · Kişisel Medya Oynatıcı</span>
-        <h2>Büyük ekran için hızlı, sade ve kumanda uyumlu medya oynatıcı.</h2>
-        <p>
-          Wio TV, kendi M3U / M3U8 oynatma listelerinizi ve Xtream hesaplarınızı LG webOS akıllı TV'nizde
-          sorunsuz oynatmak için tasarlanmış hafif bir kişisel medya oynatıcıdır.
+        <span class="eyebrow">WIOJELT · LG WEBOS SMART TV UYGULAMASI</span>
+        <h1>Wio TV.<br>Büyük ekran için saf hız.</h1>
+        <p class="hero-copy">
+          LG webOS Akıllı TV'ler için tasarlanmış hafif, reklamsız ve tam kumanda uyumlu kişisel M3U / Xtream medya oynatıcı.
+          Kendi oynatma listelerinizi ekleyin, çoklu profil ve özelleştirilebilir oynatıcıyla akıcı izleyin.
         </p>
-        <div class="cta-row">
-          <a class="btn primary" href="mailto:info@wiojelt.art?subject=Wio%20TV%20webOS%20Destek">Destek &amp; İletişim</a>
-          <a class="btn" href="./privacy.html">Gizlilik Politikası / Privacy Policy</a>
+        <div class="hero-actions">
+          <a class="button" href="https://t.me/wiolandcs3" target="_blank" rel="noopener">Telegram @wiolandcs3 ↗</a>
+          <a class="button outline" href="#screenshots">Ekran Görüntüleri</a>
+          <a class="button outline" href="./privacy.html">Gizlilik Politikası</a>
+        </div>
+        <div class="hero-meta">
+          <span class="chip">Vendor: Wiojelt</span>
+          <span class="chip">Paket: com.wio.tv</span>
+          <span class="chip">Sürüm: v1.22.2</span>
+          <span class="chip">webOS 4.0 – 26+</span>
         </div>
       </div>
-      <div class="card-box">
-        <h3>Uygulama Bilgileri / App Info</h3>
-        <ul>
-          <li><strong>Paket Kimliği:</strong> com.wio.tv</li>
-          <li><strong>Platform:</strong> LG webOS Smart TV (4.x – 26+)</li>
-          <li><strong>Desteklenen Biçimler:</strong> M3U, M3U8, HLS, Xtream API, WebVTT</li>
-          <li><strong>Destek &amp; Lisans:</strong> <a href="mailto:info@wiojelt.art">info@wiojelt.art</a></li>
-          <li><strong>Geliştirici:</strong> Wiojelt Art Studio (<a href="https://wiojelt.art/">wiojelt.art</a>)</li>
-        </ul>
+      <div class="photo-frame">
+        <img src="./screens/01_welcome_clean.png" alt="Wio TV LG webOS Karşılama Ekranı" loading="eager">
+        <div class="photo-label"><strong>Wio TV</strong> · LG webOS 1920×1080</div>
       </div>
-    </section>
-
-    <section id="features">
-      <div class="grid">
-        <div class="feat">
-          <h4>Tam Kumanda (D-Pad) Uyumu</h4>
-          <p>Standart TV kumandası ve LG Magic Remote ile akıcı odaklanma ve hızlı kanal geçişi.</p>
-        </div>
-        <div class="feat">
-          <h4>Çoklu Profil &amp; Ebeveyn Kilidi</h4>
-          <p>Aile bireyleri için ayrı profiller, favoriler, izleme geçmişi ve PIN korumalı içerik kontrolü.</p>
-        </div>
-        <div class="feat">
-          <h4>Özelleştirilebilir Oynatıcı</h4>
-          <p>En-boy oranı seçimi, WebVTT altyazı stili, DNS-over-HTTPS (DoH) ve şeffaf ekran saati.</p>
-        </div>
-        <div class="feat">
-          <h4>Hafif &amp; Reklamsız</h4>
-          <p>Düşük bellek tüketimi için optimize edilmiştir; uygulama içi reklam veya üçüncü taraf izleyici barındırmaz.</p>
-        </div>
-      </div>
-    </section>
-
-    <div class="notice">
-      <strong>Yasal Bilgilendirme / Legal Notice:</strong> Wio TV is strictly a personal media player software.
-      It does <strong>not</strong> provide, host, sell, or include any preloaded TV channels, movies, series, or playlists.
-      Users must supply their own legally obtained M3U playlists or Xtream credentials.
     </div>
 
-    <section id="support" class="support">
-      <h3>Destek &amp; Lisans Aktivasyonu / Support</h3>
-      <p>
-        Wio TV ilk kurulumda 30 günlük ücretsiz deneme süresi sunar. Uygulama içinde herhangi bir TV içi ödeme ekranı veya reklam bulunmaz.
-      </p>
-      <p>
-        Teknik destek, lisans aktivasyonu veya gizlilik talepleriniz için doğrudan e-posta gönderebilirsiniz:
-        <strong><a href="mailto:info@wiojelt.art">info@wiojelt.art</a></strong>
-      </p>
+    <div class="marquee">
+      <div class="wrap marquee-inner">
+        <span>LG webOS 4.0 – 26+</span><b>✳</b>
+        <span>D-Pad &amp; Magic Remote</span><b>✳</b>
+        <span>M3U &amp; Xtream Codes</span><b>✳</b>
+        <span>WebVTT Altyazı</span><b>✳</b>
+        <span>Reklamsız · Sıfır İzleyici</span>
+      </div>
+    </div>
+
+    <section class="block" id="features">
+      <div class="wrap">
+        <div class="section-heading" data-reveal>
+          <span class="eyebrow">Öne Çıkan Özellikler</span>
+          <h2>Televizyon kumandası için sıfırdan tasarlandı.</h2>
+          <p>Düşük bellek tüketimi, akıcı odak geçişleri ve modern karanlık cam arayüz ile her LG webOS modelinde kararlı çalışır.</p>
+        </div>
+        <div class="three">
+          <article class="step" data-reveal>
+            <div class="num">01 / Kişisel Kaynaklar</div>
+            <h3>M3U &amp; Xtream Desteği</h3>
+            <p>Kendi M3U/M3U8 oynatma listelerinizi, kısakod bağlantılarınızı veya Xtream Codes hesaplarınızı saniyeler içinde ekleyin.</p>
+          </article>
+          <article class="step" data-reveal>
+            <div class="num">02 / Akıllı Oynatıcı</div>
+            <h3>En-Boy, Altyazı ve Saat</h3>
+            <p>Donanım hızlandırmalı HLS oynatma, Sığdır/Tam Ekran/16:9/4:3 oranları, WebVTT altyazı stili ve şeffaf ekran saati.</p>
+          </article>
+          <article class="step" data-reveal>
+            <div class="num">03 / Aile &amp; Gizlilik</div>
+            <h3>Çoklu Profil &amp; DoH</h3>
+            <p>5 adede kadar yerel profil, 4 haneli PIN ebeveyn kilidi, DNS-over-HTTPS (DoH) desteği ve sıfır reklam/izleyici.</p>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <footer>
-      <span>© 2026 Wiojelt Art Studio · Wio TV</span>
-      <span><a href="https://wiojelt.art/">wiojelt.art</a> · <a href="./privacy.html">Privacy Policy</a> · <a href="mailto:info@wiojelt.art">info@wiojelt.art</a></span>
-    </footer>
+    <section class="block" id="screenshots">
+      <div class="wrap">
+        <div class="section-heading" data-reveal>
+          <span class="eyebrow">LG Content Store Önizleme</span>
+          <h2>Ekran Görüntüleri (1920×1080)</h2>
+          <p>Büyütmek için herhangi bir ekran görüntüsüne tıklayın.</p>
+        </div>
+        <div class="shot-grid">
+          <figure class="glass-card shot-card" data-zoom="./screens/01_welcome_clean.png" data-reveal>
+            <img src="./screens/01_welcome_clean.png" alt="Karşılama Ekranı" loading="lazy">
+            <figcaption class="shot-cap"><strong>01 · Karşılama &amp; Kaynak Ekle</strong><span>1920×1080</span></figcaption>
+          </figure>
+          <figure class="glass-card shot-card" data-zoom="./screens/02_add_playlist_modal.png" data-reveal>
+            <img src="./screens/02_add_playlist_modal.png" alt="M3U Listesi Ekle" loading="lazy">
+            <figcaption class="shot-cap"><strong>02 · M3U / Kısakod Penceresi</strong><span>1920×1080</span></figcaption>
+          </figure>
+          <figure class="glass-card shot-card" data-zoom="./screens/03_settings_general.png" data-reveal>
+            <img src="./screens/03_settings_general.png" alt="Ayarlar Ekranı" loading="lazy">
+            <figcaption class="shot-cap"><strong>03 · Ayarlar &amp; DoH / Ebeveyn Kilidi</strong><span>1920×1080</span></figcaption>
+          </figure>
+          <figure class="glass-card shot-card" data-zoom="./screens/04_profiles_screen.png" data-reveal>
+            <img src="./screens/04_profiles_screen.png" alt="Çoklu Profil Seçimi" loading="lazy">
+            <figcaption class="shot-cap"><strong>04 · Profiller ("Kim İzliyor?")</strong><span>1920×1080</span></figcaption>
+          </figure>
+          <figure class="glass-card shot-card" data-zoom="./screens/05_player_clean_osd.png" data-reveal>
+            <img src="./screens/05_player_clean_osd.png" alt="Tam Ekran Oynatıcı" loading="lazy">
+            <figcaption class="shot-cap"><strong>05 · Tam Ekran Oynatıcı &amp; Altyazı</strong><span>1920×1080</span></figcaption>
+          </figure>
+          <figure class="glass-card shot-card" data-zoom="./screens/06_settings_clock_subtitles.png" data-reveal>
+            <img src="./screens/06_settings_clock_subtitles.png" alt="Oynatıcı Saati Özelleştirme" loading="lazy">
+            <figcaption class="shot-cap"><strong>06 · Oynatıcı Saati Özelleştirme</strong><span>1920×1080</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="specs">
+      <div class="wrap">
+        <div class="section-heading" data-reveal>
+          <span class="eyebrow">Teknik &amp; Mağaza Bilgileri</span>
+          <h2>LG Content Store için doğrulanmış paket.</h2>
+        </div>
+        <div class="spec-grid">
+          <article class="claude-item" data-reveal>
+            <span>Geliştirici / Vendor</span>
+            <h3>Wiojelt</h3>
+            <p>Paket Kimliği: <strong>com.wio.tv</strong> · Sürüm: <strong>1.22.2</strong> · Kategori: Entertainment · Dil: Türkçe &amp; English.</p>
+          </article>
+          <article class="claude-item" data-reveal>
+            <span>Destek &amp; Topluluk</span>
+            <h3>Telegram &amp; E-posta</h3>
+            <p>Duyurular ve destek için <a href="https://t.me/wiolandcs3" target="_blank" rel="noopener"><strong>t.me/wiolandcs3</strong></a> veya resmi destek adresi <a href="mailto:info@wiojelt.art"><strong>info@wiojelt.art</strong></a>.</p>
+          </article>
+        </div>
+        <div class="notice" data-reveal>
+          <strong>Yasal Bilgilendirme / Legal Notice:</strong> Wio TV yalnızca kişisel bir medya oynatıcı yazılımıdır. Uygulama içinde önceden yüklü hiçbir TV kanalı, film, dizi veya yayın bulunmaz. Kullanıcılar kendi yasal M3U veya Xtream kaynaklarını eklemekten sorumludur.
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="support">
+      <div class="wrap" data-reveal>
+        <span class="eyebrow">Destek &amp; Topluluk</span>
+        <h2>Güncellemeler ve destek için bize ulaşın.</h2>
+        <p>Wio TV ilk kurulumda 30 günlük ücretsiz deneme sunar; TV içinde reklam veya ödeme ekranı bulunmaz. Sorularınız veya lisans aktivasyonu için Telegram topluluğumuza katılın ya da e-posta gönderin.</p>
+        <div class="hero-actions">
+          <a class="button" href="https://t.me/wiolandcs3" target="_blank" rel="noopener">Telegram: @wiolandcs3 ↗</a>
+          <a class="button outline" href="mailto:info@wiojelt.art?subject=Wio%20TV%20LG%20webOS">info@wiojelt.art</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 Wiojelt · Wio TV (com.wio.tv)</span>
+      <span><a href="https://wiojelt.art/">← wiojelt.art</a> · <a href="https://t.me/wiolandcs3" target="_blank" rel="noopener">Telegram @wiolandcs3</a> · <a href="./privacy.html">Gizlilik Politikası</a> · <a href="mailto:info@wiojelt.art">info@wiojelt.art</a></span>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Ekran görüntüsü önizleme">
+    <button type="button" class="lightbox-close" id="lightbox-close">Kapat ✕</button>
+    <img id="lightbox-img" src="" alt="">
   </div>
+
+  <script src="../theme.js?v=4" defer></script>
+  <script>
+    (function () {
+      var lb = document.getElementById('lightbox');
+      var img = document.getElementById('lightbox-img');
+      document.querySelectorAll('[data-zoom]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          img.src = el.getAttribute('data-zoom');
+          lb.classList.add('open');
+        });
+      });
+      function close() { lb.classList.remove('open'); }
+      document.getElementById('lightbox-close').addEventListener('click', close);
+      lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    })();
+  </script>
 </body>
 </html>

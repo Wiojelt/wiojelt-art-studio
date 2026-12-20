@@ -3,61 +3,82 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0e17">
-  <title>Wio TV — Privacy Policy / Gizlilik Politikası</title>
+  <meta name="theme-color" content="#090f1b">
+  <title>Wio TV — Privacy Policy / Gizlilik Politikası · Wiojelt</title>
+  <link rel="icon" type="image/png" href="./icon.png">
+  <script>
+    try {
+      var t = localStorage.getItem('wiojelt-theme');
+      var p = localStorage.getItem('wiojelt-palette');
+      document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+      document.documentElement.dataset.palette = ['mono','iris','coffee','tide','ember','undertow'].indexOf(p) >= 0 ? p : 'undertow';
+    } catch (_) {
+      document.documentElement.dataset.theme = 'dark';
+      document.documentElement.dataset.palette = 'undertow';
+    }
+  </script>
   <style>
-    :root { --bg:#0b0e17; --surface:#131829; --border:rgba(129,140,248,.24); --text:#f1f5f9; --muted:#94a3b8; --accent:#a5b4fc; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.68; }
-    .wrap { max-width:860px; margin:0 auto; padding:42px 24px 80px; }
-    a { color:var(--accent); text-decoration:none; }
-    a:hover { text-decoration:underline; }
-    h1 { font-size:32px; font-weight:850; margin-bottom:8px; }
-    .meta { font-size:14px; color:var(--muted); margin-bottom:28px; }
-    .card { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:28px; margin-bottom:24px; }
-    h2 { font-size:20px; font-weight:800; margin:20px 0 8px; color:#fff; }
-    h2:first-child { margin-top:0; }
-    p, li { font-size:15px; color:var(--muted); margin-bottom:10px; }
-    ul { padding-left:20px; }
-    strong { color:var(--text); }
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'DM Sans',Arial,sans-serif;line-height:1.68;-webkit-font-smoothing:antialiased}
+    a{color:var(--accent)}
+    .wrap{width:min(880px,calc(100% - 40px));margin:0 auto;padding:36px 0 72px;position:relative;z-index:1}
+    .top-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:28px}
+    .back-home{font-size:.82rem;font-weight:700;text-decoration:none;border:1px solid var(--line);border-radius:11px;padding:9px 14px}
+    h1,h2{font-family:'Space Grotesk',Arial,sans-serif;letter-spacing:-.04em}
+    h1{font-size:clamp(2rem,4vw,3rem);margin:0 0 6px}
+    .meta{font-size:.88rem;color:var(--muted);margin:0 0 26px}
+    .glass-card{border-radius:22px;padding:28px;margin-bottom:22px}
+    h2{font-size:1.28rem;margin:20px 0 8px}
+    h2:first-child{margin-top:0}
+    p,li{font-size:.96rem;color:var(--muted);margin:0 0 10px}
+    ul{padding-left:20px}
+    strong{color:var(--ink)}
   </style>
+  <link rel="stylesheet" href="../theme.css?v=5">
 </head>
 <body>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="pointer-light" aria-hidden="true"></div>
   <div class="wrap">
-    <p><a href="./">← Wio TV (wiojelt.art/wiotv)</a></p>
+    <div class="top-bar">
+      <a class="back-home" href="./">← Wio TV (wiojelt.art/wiotv)</a>
+      <span data-theme-slot></span>
+    </div>
     <h1>Wio TV — Privacy Policy</h1>
-    <p class="meta">Package ID: com.wio.tv · Last Updated: December 20, 2026 · Contact: <a href="mailto:info@wiojelt.art">info@wiojelt.art</a></p>
+    <p class="meta">Vendor / Developer: Wiojelt · Package ID: com.wio.tv · Updated: December 20, 2026 · Contact: <a href="mailto:info@wiojelt.art">info@wiojelt.art</a></p>
 
-    <div class="card">
+    <div class="glass-card">
       <h2>1. Overview</h2>
-      <p>Wio TV ("the App"), developed by Wiojelt Art Studio, is a personal media player for LG webOS Smart TVs. The App does not include, host, or provide any media content, channels, or playlists. All playback sources are entered directly by the user.</p>
+      <p>Wio TV ("the App"), developed by <strong>Wiojelt</strong>, is a personal media player for LG webOS Smart TVs. The App does not include, host, or provide any preloaded channels, movies, series, or playlists. All media sources are provided directly by the user.</p>
 
       <h2>2. Data Stored Locally on Your TV</h2>
       <ul>
-        <li><strong>User Playlists &amp; Settings:</strong> M3U URLs, Xtream credentials, user profiles, favorites, watch progress, subtitle styles, and player preferences are stored locally in your TV's application storage (<code>localStorage</code>) and are never sold or shared with advertisers.</li>
-        <li><strong>Device Trial Identifier:</strong> A randomly generated anonymous Device ID (e.g., <code>WIO-XXXX-XXXX</code>) is created on your TV solely to manage the 30-day free trial and optional external license activation.</li>
+        <li><strong>User Playlists &amp; Settings:</strong> M3U URLs, Xtream credentials, user profiles, favorites, resume progress, subtitle styles, and clock preferences are stored locally on your TV (<code>localStorage</code>) and are never sold or shared with advertisers.</li>
+        <li><strong>Anonymous Device Identifier:</strong> A randomly generated Device ID (e.g., <code>WIO-XXXX-XXXX</code>) is created on your TV solely to manage the 30-day free trial and optional external license activation.</li>
       </ul>
 
       <h2>3. Network Requests</h2>
-      <p>When you add a playlist or start playback, the App connects only to the media servers specified in your playlist, optional DNS-over-HTTPS (DoH) resolvers you configure in Settings, and our license check endpoint if you activate a device license.</p>
+      <p>During playback, the App connects only to the media servers specified in your playlist, optional DNS-over-HTTPS (DoH) resolvers you choose in Settings, and our license check endpoint when checking device trial/license status.</p>
 
       <h2>4. No Ads &amp; No Third-Party Trackers</h2>
-      <p>Wio TV displays <strong>no advertisements</strong>, includes <strong>no third-party analytics or tracking SDKs</strong>, and does not process payments inside the TV app.</p>
+      <p>Wio TV contains <strong>no advertisements</strong>, <strong>no third-party analytics or tracking SDKs</strong>, and <strong>no in-app purchase checkout</strong> inside the TV app.</p>
 
       <h2>5. Data Deletion &amp; Contact</h2>
-      <p>You can delete all locally stored data at any time from the App's Settings or by uninstalling Wio TV from your LG Smart TV. For privacy inquiries or deletion of a device license record, email <a href="mailto:info@wiojelt.art">info@wiojelt.art</a>.</p>
+      <p>You can clear all locally stored data from Settings or by uninstalling Wio TV from your LG Smart TV. For privacy or support inquiries, contact <a href="mailto:info@wiojelt.art">info@wiojelt.art</a> or Telegram <a href="https://t.me/wiolandcs3" target="_blank" rel="noopener">@wiolandcs3</a>.</p>
     </div>
 
-    <div class="card">
+    <div class="glass-card">
       <h2>Gizlilik Politikası (Türkçe Özet)</h2>
-      <p><strong>Wio TV</strong>, LG webOS akıllı TV'ler için geliştirilmiş kişisel bir medya oynatıcıdır. Uygulama içinde önceden yüklü hiçbir kanal, film veya yayın bulunmaz.</p>
+      <p><strong>Wio TV</strong> (Geliştirici: Wiojelt), LG webOS akıllı TV'ler için kişisel bir medya oynatıcıdır. Uygulama içinde önceden yüklü hiçbir kanal, film veya yayın bulunmaz.</p>
       <ul>
         <li>Eklediğiniz M3U/Xtream listeleri, profiller, favoriler ve oynatıcı ayarları yalnızca televizyonunuzun yerel hafızasında saklanır.</li>
         <li>Uygulamada reklam, üçüncü taraf izleyici veya TV içi ödeme sistemi bulunmaz.</li>
-        <li>30 günlük deneme ve isteğe bağlı lisans aktivasyonu için yalnızca anonim bir Cihaz Kimliği kullanılır.</li>
-        <li>Veri silme, destek veya gizlilik talepleri için: <a href="mailto:info@wiojelt.art">info@wiojelt.art</a></li>
+        <li>30 günlük deneme ve isteğe bağlı harici lisans aktivasyonu için yalnızca anonim bir Cihaz Kimliği kullanılır.</li>
+        <li>İletişim ve veri silme talepleri: <a href="mailto:info@wiojelt.art">info@wiojelt.art</a> · Telegram: <a href="https://t.me/wiolandcs3" target="_blank" rel="noopener">@wiolandcs3</a></li>
       </ul>
     </div>
   </div>
+  <script src="../theme.js?v=4" defer></script>
 </body>
 </html>
