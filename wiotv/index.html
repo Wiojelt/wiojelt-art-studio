@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e17">
+  <title>Wio TV — Personal Media &amp; IPTV Player for LG webOS</title>
+  <meta name="description" content="Wio TV is a fast, lightweight personal M3U &amp; Xtream media player designed for LG webOS Smart TVs. Bring your own playlists, customize subtitles, aspect ratio, and profiles.">
+  <style>
+    :root {
+      --bg: #0b0e17;
+      --surface: #131829;
+      --surface-2: rgba(255, 255, 255, 0.05);
+      --border: rgba(129, 140, 248, 0.22);
+      --accent: #6366f1;
+      --accent-soft: #a5b4fc;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 20% 0%, rgba(99, 102, 241, 0.16), transparent 46%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: var(--accent-soft); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 36px 24px 80px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding-bottom: 28px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img { width: 52px; height: 52px; border-radius: 14px; border: 1px solid var(--border); }
+    .brand h1 { font-size: 22px; font-weight: 800; letter-spacing: 0.2px; }
+    .brand span { display: block; font-size: 13px; color: var(--muted); }
+    nav { display: flex; gap: 18px; align-items: center; font-size: 14px; font-weight: 600; }
+    .hero {
+      padding: 56px 0 42px;
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: center;
+    }
+    .badge {
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      background: rgba(99, 102, 241, 0.18); border: 1px solid var(--border);
+      color: var(--accent-soft); font-size: 13px; font-weight: 700; margin-bottom: 16px;
+    }
+    .hero h2 { font-size: 40px; line-height: 1.15; font-weight: 850; margin-bottom: 16px; }
+    .hero p { font-size: 17px; color: var(--muted); margin-bottom: 24px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 15px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn:hover { text-decoration: none; filter: brightness(1.08); }
+    .card-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 24px;
+    }
+    .card-box h3 { font-size: 16px; font-weight: 800; margin-bottom: 10px; color: #fff; }
+    .card-box ul { list-style: none; display: grid; gap: 8px; font-size: 14px; color: var(--muted); }
+    .card-box li strong { color: var(--text); }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px; margin-top: 28px;
+    }
+    .feat {
+      background: var(--surface-2); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px; padding: 20px;
+    }
+    .feat h4 { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+    .feat p { font-size: 14px; color: var(--muted); }
+    .notice {
+      margin-top: 36px; padding: 20px 24px; border-radius: 16px;
+      background: rgba(99, 102, 241, 0.08); border: 1px solid var(--border);
+      font-size: 14px; color: var(--muted);
+    }
+    .notice strong { color: var(--text); }
+    section.support { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--border); }
+    section.support h3 { font-size: 22px; font-weight: 800; margin-bottom: 12px; }
+    section.support p { color: var(--muted); font-size: 15px; margin-bottom: 10px; }
+    footer {
+      margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-size: 13px; color: var(--muted);
+    }
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; padding-top: 32px; }
+      .hero h2 { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img src="./icon.png" alt="Wio TV">
+        <div>
+          <h1>Wio TV</h1>
+          <span>by Wiojelt Art Studio · LG webOS Smart TV</span>
+        </div>
+      </div>
+      <nav>
+        <a href="#features">Özellikler</a>
+        <a href="#support">Destek</a>
+        <a href="./privacy.html">Gizlilik Politikası</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="badge">LG webOS 4.0+ · Kişisel Medya Oynatıcı</span>
+        <h2>Büyük ekran için hızlı, sade ve kumanda uyumlu medya oynatıcı.</h2>
+        <p>
+          Wio TV, kendi M3U / M3U8 oynatma listelerinizi ve Xtream hesaplarınızı LG webOS akıllı TV'nizde
+          sorunsuz oynatmak için tasarlanmış hafif bir kişisel medya oynatıcıdır.
+        </p>
+        <div class="cta-row">
+          <a class="btn primary" href="mailto:info@wiojelt.art?subject=Wio%20TV%20webOS%20Destek">Destek &amp; İletişim</a>
+          <a class="btn" href="./privacy.html">Gizlilik Politikası / Privacy Policy</a>
+        </div>
+      </div>
+      <div class="card-box">
+        <h3>Uygulama Bilgileri / App Info</h3>
+        <ul>
+          <li><strong>Paket Kimliği:</strong> com.wio.tv</li>
+          <li><strong>Platform:</strong> LG webOS Smart TV (4.x – 26+)</li>
+          <li><strong>Desteklenen Biçimler:</strong> M3U, M3U8, HLS, Xtream API, WebVTT</li>
+          <li><strong>Destek &amp; Lisans:</strong> <a href="mailto:info@wiojelt.art">info@wiojelt.art</a></li>
+          <li><strong>Geliştirici:</strong> Wiojelt Art Studio (<a href="https://wiojelt.art/">wiojelt.art</a>)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="grid">
+        <div class="feat">
+          <h4>Tam Kumanda (D-Pad) Uyumu</h4>
+          <p>Standart TV kumandası ve LG Magic Remote ile akıcı odaklanma ve hızlı kanal geçişi.</p>
+        </div>
+        <div class="feat">
+          <h4>Çoklu Profil &amp; Ebeveyn Kilidi</h4>
+          <p>Aile bireyleri için ayrı profiller, favoriler, izleme geçmişi ve PIN korumalı içerik kontrolü.</p>
+        </div>
+        <div class="feat">
+          <h4>Özelleştirilebilir Oynatıcı</h4>
+          <p>En-boy oranı seçimi, WebVTT altyazı stili, DNS-over-HTTPS (DoH) ve şeffaf ekran saati.</p>
+        </div>
+        <div class="feat">
+          <h4>Hafif &amp; Reklamsız</h4>
+          <p>Düşük bellek tüketimi için optimize edilmiştir; uygulama içi reklam veya üçüncü taraf izleyici barındırmaz.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="notice">
+      <strong>Yasal Bilgilendirme / Legal Notice:</strong> Wio TV is strictly a personal media player software.
+      It does <strong>not</strong> provide, host, sell, or include any preloaded TV channels, movies, series, or playlists.
+      Users must supply their own legally obtained M3U playlists or Xtream credentials.
+    </div>
+
+    <section id="support" class="support">
+      <h3>Destek &amp; Lisans Aktivasyonu / Support</h3>
+      <p>
+        Wio TV ilk kurulumda 30 günlük ücretsiz deneme süresi sunar. Uygulama içinde herhangi bir TV içi ödeme ekranı veya reklam bulunmaz.
+      </p>
+      <p>
+        Teknik destek, lisans aktivasyonu veya gizlilik talepleriniz için doğrudan e-posta gönderebilirsiniz:
+        <strong><a href="mailto:info@wiojelt.art">info@wiojelt.art</a></strong>
+      </p>
+    </section>
+
+    <footer>
+      <span>© 2026 Wiojelt Art Studio · Wio TV</span>
+      <span><a href="https://wiojelt.art/">wiojelt.art</a> · <a href="./privacy.html">Privacy Policy</a> · <a href="mailto:info@wiojelt.art">info@wiojelt.art</a></span>
+    </footer>
+  </div>
+</body>
+</html>
